@@ -1311,6 +1311,7 @@ main:focus {
   border: 1px solid var(--border);
   border-radius: calc(var(--radius) + 0.15rem);
   box-shadow: var(--shadow);
+  font-size: calc(1rem - 2pt);
 }
 
 .resume-masthead {
@@ -1329,21 +1330,21 @@ main:focus {
 
 .resume-masthead h1 {
   margin: 0 0 0.2rem;
-  font-size: clamp(1.85rem, 4vw, 2.35rem);
+  font-size: clamp(calc(1.85rem - 2pt), 4vw, calc(2.35rem - 2pt));
   letter-spacing: -0.03em;
 }
 
 .resume-title {
   margin: 0;
   color: var(--accent-strong);
-  font-size: 1.05rem;
+  font-size: calc(1.05rem - 2pt);
   font-weight: 600;
 }
 
 .resume-location {
   margin: 0.35rem 0 0;
   color: var(--muted);
-  font-size: 0.92rem;
+  font-size: calc(0.92rem - 2pt);
 }
 
 .resume-contacts {
@@ -1352,7 +1353,7 @@ main:focus {
   padding: 0;
   display: grid;
   gap: 0.25rem;
-  font-size: 0.88rem;
+  font-size: calc(0.88rem - 2pt);
 }
 
 @media (min-width: 640px) {
@@ -1377,7 +1378,7 @@ main:focus {
 
 .resume-block h2 {
   margin: 0 0 0.7rem;
-  font-size: 0.72rem;
+  font-size: calc(0.72rem - 2pt);
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -1424,7 +1425,7 @@ main:focus {
 .resume-stats strong {
   display: block;
   color: var(--accent-strong);
-  font-size: 1.15rem;
+  font-size: calc(1.15rem - 2pt);
   font-weight: 700;
   line-height: 1.2;
 }
@@ -1433,7 +1434,7 @@ main:focus {
   display: block;
   margin-top: 0.2rem;
   color: var(--text);
-  font-size: 0.76rem;
+  font-size: calc(0.76rem - 2pt);
   line-height: 1.35;
 }
 
@@ -1457,13 +1458,13 @@ main:focus {
 
 .resume-company-head h3 {
   margin: 0;
-  font-size: 1.05rem;
+  font-size: calc(1.05rem - 2pt);
   font-weight: 600;
 }
 
 .resume-company-head h3 span {
   color: var(--muted);
-  font-size: 0.88rem;
+  font-size: calc(0.88rem - 2pt);
   font-weight: 400;
 }
 
@@ -1471,14 +1472,14 @@ main:focus {
   max-width: none;
   margin: 0.2rem 0 0;
   color: var(--muted);
-  font-size: 0.86rem;
+  font-size: calc(0.86rem - 2pt);
   line-height: 1.45;
 }
 
 .resume-dates {
   margin: 0;
   color: var(--muted);
-  font-size: 0.8rem;
+  font-size: calc(0.8rem - 2pt);
 }
 
 .resume-ai {
@@ -1495,7 +1496,7 @@ main:focus {
   gap: 0.5rem;
   margin: 0 0 0.3rem;
   color: var(--ink);
-  font-size: 0.86rem;
+  font-size: calc(0.86rem - 2pt);
   font-weight: 600;
 }
 
@@ -1504,7 +1505,7 @@ main:focus {
   background: var(--accent);
   color: #fff;
   border-radius: 0.3rem;
-  font-size: 0.7rem;
+  font-size: calc(0.7rem - 2pt);
   font-weight: 700;
   letter-spacing: 0.06em;
 }
@@ -1553,7 +1554,7 @@ main:focus {
 .resume-role h4 {
   margin: 0;
   color: var(--ink);
-  font-size: 0.95rem;
+  font-size: calc(0.95rem - 2pt);
   font-weight: 600;
   letter-spacing: 0;
   text-transform: none;
@@ -1569,7 +1570,7 @@ main:focus {
   max-width: none;
   margin: 0.22rem 0;
   color: var(--text);
-  font-size: 0.88rem;
+  font-size: calc(0.88rem - 2pt);
   line-height: 1.45;
 }
 
@@ -1581,7 +1582,7 @@ main:focus {
 .resume-role-skills {
   margin: 0.35rem 0 0;
   color: var(--accent-strong);
-  font-size: 0.78rem;
+  font-size: calc(0.78rem - 2pt);
   font-weight: 500;
 }
 
@@ -1606,7 +1607,7 @@ main:focus {
 
 .resume-skill-rows dt {
   color: var(--ink);
-  font-size: 0.82rem;
+  font-size: calc(0.82rem - 2pt);
   font-weight: 600;
 }
 
@@ -1631,15 +1632,20 @@ main:focus {
   border: 1px solid var(--border);
   border-radius: 999px;
   color: var(--ink);
-  font-size: 0.78rem;
+  font-size: calc(0.78rem - 2pt);
 }
 
 .resume-education p {
   margin: 0;
-  font-size: 0.95rem;
+  font-size: calc(0.95rem - 2pt);
 }
 
 @media print {
+  @page {
+    size: A4;
+    margin: 12mm 12mm 14mm;
+  }
+
   .site-header,
   .skip-link,
   .jump-nav,
@@ -1661,27 +1667,127 @@ main:focus {
 
   .resume-sheet {
     width: 100%;
+    max-width: none;
     margin: 0;
     padding: 0;
     border: 0;
     border-radius: 0;
     box-shadow: none;
-  }
-
-  .card {
-    box-shadow: none;
-    break-inside: avoid;
-  }
-
-  .resume-sheet {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
 
-  .resume-role,
-  .resume-ai,
+  .card {
+    box-shadow: none;
+  }
+
+  /* Tighter vertical rhythm so A4 pages don’t leave large empty bands */
+  .resume-masthead {
+    padding-bottom: 0.65rem;
+    gap: 0.65rem;
+  }
+
+  .resume-masthead h1 {
+    font-size: calc(1.65rem - 2pt);
+  }
+
+  .resume-block {
+    margin-top: 0.7rem;
+  }
+
+  .resume-block h2 {
+    margin-bottom: 0.4rem;
+  }
+
+  .resume-summary {
+    font-size: calc(0.82rem - 2pt);
+    line-height: 1.4;
+  }
+
   .resume-stats {
+    margin-top: 0.7rem;
+    gap: 0.4rem;
+  }
+
+  .resume-stats li {
+    padding: 0.45rem 0.55rem;
+  }
+
+  .resume-stats strong {
+    font-size: calc(0.95rem - 2pt);
+  }
+
+  .resume-stats span {
+    font-size: calc(0.68rem - 2pt);
+    line-height: 1.25;
+  }
+
+  .resume-skill-rows {
+    gap: 0.28rem;
+  }
+
+  .resume-chips li {
+    padding: 0.05rem 0.4rem;
+    font-size: calc(0.7rem - 2pt);
+  }
+
+  .resume-company {
+    padding: 0.55rem 0;
+  }
+
+  .resume-ai {
+    margin: 0.45rem 0 0.25rem;
+    padding: 0.45rem 0.65rem;
+  }
+
+  .resume-roles {
+    margin-top: 0.4rem;
+  }
+
+  .resume-role {
+    padding: 0.1rem 0 0.45rem;
+  }
+
+  .resume-points li {
+    margin: 0.12rem 0;
+    font-size: calc(0.8rem - 2pt);
+    line-height: 1.35;
+  }
+
+  .resume-role-skills {
+    margin-top: 0.2rem;
+    font-size: calc(0.7rem - 2pt);
+  }
+
+  .resume-company-about {
+    font-size: calc(0.78rem - 2pt);
+  }
+
+  /* Avoid orphan headings / large forced gaps from break-inside:avoid on big blocks */
+  .resume-block > h2,
+  .resume-company-head,
+  .resume-role > header,
+  .resume-stats,
+  .resume-skill-rows > div,
+  .resume-education {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .resume-ai,
+  .resume-points li {
     break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .resume-company {
+    break-inside: auto;
+    page-break-inside: auto;
+  }
+
+  .resume-role {
+    break-inside: auto;
+    page-break-inside: auto;
   }
 
   .reveal-ready .reveal:not(.is-visible) {
