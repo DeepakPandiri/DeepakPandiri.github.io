@@ -864,6 +864,45 @@ main:focus {
   color: hsl(var(--hue) 15% 30%);
 }
 
+.role-steps {
+  list-style: none;
+  margin: 0 0 1.25rem;
+  padding: 0 0 0 1.1rem;
+  border-left: 2px solid var(--accent-lighter);
+}
+
+.role-steps li {
+  position: relative;
+  padding: 0.2rem 0 0.55rem;
+}
+
+.role-steps li::before {
+  content: "";
+  position: absolute;
+  top: 0.65rem;
+  left: calc(-1.1rem - 6px);
+  width: 10px;
+  height: 10px;
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+}
+
+.role-steps li:first-child::before {
+  background: var(--accent);
+}
+
+.role-steps strong {
+  display: block;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.role-steps span {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
 /* Career summary timeline (home page) */
 
 .timeline {
@@ -1358,120 +1397,241 @@ main:focus {
   text-wrap: pretty;
 }
 
-.resume-skills {
-  margin: 0;
+.resume-stats {
+  list-style: none;
+  margin: 1.35rem 0 0;
+  padding: 0;
   display: grid;
-  gap: 0.55rem 1.5rem;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.6rem;
 }
 
-@media (min-width: 560px) {
-  .resume-skills {
-    grid-template-columns: 5.5rem 1fr;
-  }
-
-  .resume-skills > div {
-    display: contents;
+@media (min-width: 720px) {
+  .resume-stats {
+    grid-template-columns: repeat(4, 1fr);
   }
 }
 
-.resume-skills dt {
+.resume-stats li {
+  max-width: none;
   margin: 0;
-  color: var(--ink);
-  font-size: 0.82rem;
-  font-weight: 600;
+  padding: 0.75rem 0.85rem;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-lighter);
+  border-radius: var(--radius-sm);
 }
 
-.resume-skills dd {
-  margin: 0;
+.resume-stats strong {
+  display: block;
+  color: var(--accent-strong);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.resume-stats span {
+  display: block;
+  margin-top: 0.2rem;
   color: var(--text);
-  font-size: 0.9rem;
-  line-height: 1.45;
+  font-size: 0.76rem;
+  line-height: 1.35;
 }
 
-.resume-job {
-  padding: 0.85rem 0;
+.resume-company {
+  padding: 1rem 0;
   border-top: 1px solid var(--border);
 }
 
-.resume-job:first-of-type {
+.resume-block h2 + .resume-company {
   border-top: 0;
   padding-top: 0;
 }
 
-.resume-job header {
-  display: grid;
-  gap: 0.1rem;
-  margin-bottom: 0.45rem;
+.resume-company-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.15rem 1rem;
 }
 
-@media (min-width: 640px) {
-  .resume-job header {
-    grid-template-columns: 1fr auto;
-    grid-template-areas:
-      "role dates"
-      "org dates";
-    align-items: baseline;
-  }
-
-  .resume-job h3 {
-    grid-area: role;
-  }
-
-  .resume-org {
-    grid-area: org;
-  }
-
-  .resume-dates {
-    grid-area: dates;
-    text-align: right;
-  }
-}
-
-.resume-job h3 {
+.resume-company-head h3 {
   margin: 0;
-  font-size: 1rem;
+  font-size: 1.05rem;
   font-weight: 600;
 }
 
-.resume-org {
-  margin: 0;
-  color: var(--ink);
-  font-size: 0.92rem;
-  font-weight: 500;
+.resume-company-head h3 span {
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 400;
 }
 
-.resume-org span {
+.resume-company-about {
+  max-width: none;
+  margin: 0.2rem 0 0;
   color: var(--muted);
-  font-weight: 400;
+  font-size: 0.86rem;
+  line-height: 1.45;
 }
 
 .resume-dates {
   margin: 0;
   color: var(--muted);
-  font-size: 0.82rem;
+  font-size: 0.8rem;
 }
 
-.resume-job ul {
-  margin: 0.2rem 0 0;
+.resume-ai {
+  margin: 0.75rem 0 0.35rem;
+  padding: 0.7rem 0.9rem;
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.resume-ai-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.3rem;
+  color: var(--ink);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.resume-ai-badge {
+  padding: 0.05rem 0.4rem;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 0.3rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.resume-roles {
+  list-style: none;
+  margin: 0.6rem 0 0;
+  padding: 0 0 0 1.1rem;
+  border-left: 2px solid var(--accent-lighter);
+}
+
+.resume-role {
+  max-width: none;
+  position: relative;
+  padding: 0.15rem 0 0.75rem;
+}
+
+.resume-role:last-child {
+  padding-bottom: 0;
+}
+
+.resume-role::before {
+  content: "";
+  position: absolute;
+  top: 0.5rem;
+  left: calc(-1.1rem - 6px);
+  width: 10px;
+  height: 10px;
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+}
+
+.resume-role:first-child::before {
+  background: var(--accent);
+}
+
+.resume-role > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.1rem 1rem;
+}
+
+.resume-role h4 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.resume-points {
+  margin: 0.3rem 0 0;
   padding-left: 1.1rem;
+  list-style: disc;
 }
 
-.resume-job li {
-  margin: 0.2rem 0;
-  line-height: 1.45;
+.resume-points li {
+  max-width: none;
+  margin: 0.22rem 0;
   color: var(--text);
-  font-size: 0.9rem;
-}
-
-.resume-job-compact {
-  padding: 0.55rem 0;
-}
-
-.resume-one-liner {
-  margin: 0.15rem 0 0;
-  color: var(--text);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   line-height: 1.45;
+}
+
+.resume-points strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.resume-role-skills {
+  margin: 0.35rem 0 0;
+  color: var(--accent-strong);
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.resume-role-skills::before {
+  content: "◆ ";
+}
+
+.resume-skill-rows {
+  margin: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+@media (min-width: 560px) {
+  .resume-skill-rows > div {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    gap: 1rem;
+    align-items: baseline;
+  }
+}
+
+.resume-skill-rows dt {
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.resume-skill-rows dd {
+  margin: 0;
+}
+
+.resume-chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.resume-chips li {
+  max-width: none;
+  margin: 0;
+  padding: 0.1rem 0.5rem;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: 0.78rem;
 }
 
 .resume-education p {
@@ -1513,7 +1673,14 @@ main:focus {
     break-inside: avoid;
   }
 
-  .resume-job {
+  .resume-sheet {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .resume-role,
+  .resume-ai,
+  .resume-stats {
     break-inside: avoid;
   }
 
