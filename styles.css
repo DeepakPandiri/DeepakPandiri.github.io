@@ -1641,9 +1641,10 @@ main:focus {
 }
 
 @media print {
+  /* Compact margins assume Headers and footers are off in the print dialog */
   @page {
     size: A4;
-    margin: 12mm 12mm 14mm;
+    margin: 10mm 11mm;
   }
 
   .site-header,
@@ -1681,114 +1682,155 @@ main:focus {
     box-shadow: none;
   }
 
-  /* Tighter vertical rhythm so A4 pages don’t leave large empty bands */
+  /* Dense vertical rhythm so content fills A4 pages instead of leaving empty bands */
   .resume-masthead {
-    padding-bottom: 0.65rem;
-    gap: 0.65rem;
+    padding-bottom: 0.45rem;
+    gap: 0.45rem;
   }
 
   .resume-masthead h1 {
-    font-size: calc(1.65rem - 2pt);
+    font-size: calc(1.55rem - 2pt);
   }
 
-  .resume-block {
-    margin-top: 0.7rem;
-  }
-
-  .resume-block h2 {
-    margin-bottom: 0.4rem;
-  }
-
-  .resume-summary {
-    font-size: calc(0.82rem - 2pt);
-    line-height: 1.4;
-  }
-
-  .resume-stats {
-    margin-top: 0.7rem;
-    gap: 0.4rem;
-  }
-
-  .resume-stats li {
-    padding: 0.45rem 0.55rem;
-  }
-
-  .resume-stats strong {
+  .resume-title {
     font-size: calc(0.95rem - 2pt);
   }
 
+  .resume-block {
+    margin-top: 0.55rem;
+  }
+
+  .resume-block h2 {
+    margin-bottom: 0.3rem;
+  }
+
+  .resume-summary {
+    font-size: calc(0.78rem - 2pt);
+    line-height: 1.35;
+  }
+
+  .resume-stats {
+    margin-top: 0.55rem;
+    gap: 0.35rem;
+  }
+
+  .resume-stats li {
+    padding: 0.35rem 0.5rem;
+  }
+
+  .resume-stats strong {
+    font-size: calc(0.9rem - 2pt);
+  }
+
   .resume-stats span {
-    font-size: calc(0.68rem - 2pt);
+    font-size: calc(0.65rem - 2pt);
     line-height: 1.25;
   }
 
   .resume-skill-rows {
-    gap: 0.28rem;
+    gap: 0.22rem;
   }
 
   .resume-chips li {
-    padding: 0.05rem 0.4rem;
-    font-size: calc(0.7rem - 2pt);
+    padding: 0.04rem 0.35rem;
+    font-size: calc(0.66rem - 2pt);
   }
 
   .resume-company {
-    padding: 0.55rem 0;
+    padding: 0.4rem 0;
   }
 
   .resume-ai {
-    margin: 0.45rem 0 0.25rem;
-    padding: 0.45rem 0.65rem;
+    margin: 0.35rem 0 0.2rem;
+    padding: 0.35rem 0.55rem;
+  }
+
+  .resume-ai-label {
+    margin-bottom: 0.2rem;
   }
 
   .resume-roles {
-    margin-top: 0.4rem;
+    margin-top: 0.3rem;
   }
 
   .resume-role {
-    padding: 0.1rem 0 0.45rem;
+    padding: 0.05rem 0 0.35rem;
+  }
+
+  .resume-points {
+    margin-top: 0.2rem;
   }
 
   .resume-points li {
-    margin: 0.12rem 0;
-    font-size: calc(0.8rem - 2pt);
-    line-height: 1.35;
+    margin: 0.08rem 0;
+    font-size: calc(0.76rem - 2pt);
+    line-height: 1.32;
   }
 
   .resume-role-skills {
-    margin-top: 0.2rem;
-    font-size: calc(0.7rem - 2pt);
+    margin-top: 0.15rem;
+    font-size: calc(0.66rem - 2pt);
   }
 
   .resume-company-about {
-    font-size: calc(0.78rem - 2pt);
+    font-size: calc(0.74rem - 2pt);
+    line-height: 1.35;
   }
 
-  /* Avoid orphan headings / large forced gaps from break-inside:avoid on big blocks */
+  .resume-dates {
+    font-size: calc(0.74rem - 2pt);
+  }
+
+  .resume-role h4 {
+    font-size: calc(0.88rem - 2pt);
+  }
+
+  .resume-company-head h3 {
+    font-size: calc(0.95rem - 2pt);
+  }
+
+  /*
+    Prefer soft breaks over forced avoid-on-large-blocks.
+    Hard avoid on whole AI panels / roles creates large empty page bottoms.
+  */
   .resume-block > h2,
   .resume-company-head,
-  .resume-role > header,
-  .resume-stats,
-  .resume-skill-rows > div,
-  .resume-education {
+  .resume-role > header {
     break-after: avoid;
     page-break-after: avoid;
   }
 
-  .resume-ai,
-  .resume-points li {
+  .resume-points li,
+  .resume-skill-rows > div {
     break-inside: avoid;
     page-break-inside: avoid;
   }
 
-  .resume-company {
+  .resume-ai {
     break-inside: auto;
     page-break-inside: auto;
   }
 
+  .resume-company,
   .resume-role {
     break-inside: auto;
     page-break-inside: auto;
   }
+
+  /* Keep Skills + Education from starting alone with a mostly blank page */
+  .resume-sheet > .resume-block[aria-labelledby="resume-skills"],
+  .resume-education {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .resume-sheet > .resume-block[aria-labelledby="resume-skills"] {
+    break-before: auto;
+    page-break-before: auto;
+  }
+
+  orphans: 3;
+  widows: 3;
 
   .reveal-ready .reveal:not(.is-visible) {
     opacity: 1;
